@@ -10,22 +10,22 @@ export class FirebaseConfigService implements OnModuleInit {
   constructor(private configService: ConfigService<EnvironmentConfig>) {}
 
   onModuleInit() {
-    const firebaseConfig = this.configService.get('firebase', { infer: true });
+    // const firebaseConfig = this.configService.get('firebase', { infer: true });
     
-    if (!firebaseConfig) {
-      throw new Error('Firebase configuration not found');
-    }
+    // if (!firebaseConfig) {
+    //   throw new Error('Firebase configuration not found');
+    // }
     
-    if (!this.app) {
-      this.app = admin.initializeApp({
-        credential: admin.credential.cert({
-          projectId: firebaseConfig.projectId,
-          privateKey: firebaseConfig.privateKey,
-          clientEmail: firebaseConfig.clientEmail,
-        }),
-        projectId: firebaseConfig.projectId,
-      });
-    }
+    // if (!this.app) {
+    //   this.app = admin.initializeApp({
+    //     credential: admin.credential.cert({
+    //       projectId: firebaseConfig.projectId,
+    //       privateKey: firebaseConfig.privateKey,
+    //       clientEmail: firebaseConfig.clientEmail,
+    //     }),
+    //     projectId: firebaseConfig.projectId,
+    //   });
+    // }
   }
 
   getApp(): admin.app.App {

@@ -26,7 +26,9 @@ src/
 ├── config/                       # Configuration
 │   ├── config.module.ts
 │   ├── environment.config.ts
-│   └── firebase.config.ts
+│   ├── firebase.config.ts
+│   ├── firebase.module.ts        # Global Firebase module
+│   └── FIREBASE_USAGE.md         # Firebase usage guide
 ├── users/                        # Users module (example)
 │   ├── users.controller.ts
 │   └── users.module.ts

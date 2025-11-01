@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
-import { FirebaseConfigService } from '../config/firebase.config';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
@@ -25,7 +24,6 @@ import { EnvironmentConfig } from '../config/environment.config';
     }),
   ],
   providers: [
-    FirebaseConfigService,
     AuthService,
     JwtStrategy,
     JwtAuthGuard,
@@ -33,7 +31,6 @@ import { EnvironmentConfig } from '../config/environment.config';
   ],
   exports: [
     AuthService,
-    FirebaseConfigService,
     JwtAuthGuard,
     RolesGuard,
   ],
